@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Uploaded Files</title>
+    <link href="{% static 'common.css' %}" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <h1>Uploaded Files</h1>
+    <ul>
+        {% for file in files %}
+            <li>{{ file.filename }} - <a href="{{ file.file.url }}">Download</a></li>
+        {% empty %}
+            <li>No files uploaded yet.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'upload_file' %}">Upload More Files</a>
+</body>
+</html>
